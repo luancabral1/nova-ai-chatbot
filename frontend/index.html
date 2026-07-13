@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOVA — Assistente IA</title>
+<meta name="description" content="Chatbot inteligente com memória de conversa e pesquisa online, potenciado pela API OpenAI." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">NOVA</span>
+        </div>
+        <button class="icon-btn" id="newChatBtn" title="Nova conversa" aria-label="Nova conversa">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="conversations" id="conversationList"></div>
+
+      <div class="sidebar-footer">
+        <button class="ghost-btn" id="clearAllBtn">Limpar histórico</button>
+        <button class="ghost-btn" id="themeBtn">
+          <span id="themeLabel">Modo escuro</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menuBtn" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <h1 id="chatTitle">Nova conversa</h1>
+        <button class="icon-btn" id="exportBtn" title="Exportar conversa" aria-label="Exportar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        </button>
+      </header>
+
+      <section class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-badge">// SISTEMA ONLINE</div>
+          <h2>Olá. Como posso ajudar hoje?</h2>
+          <p>Pergunte algo, peça uma ideia ou explore um tema. Posso pesquisar online antes de responder.</p>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion">Quais as últimas notícias sobre inteligência artificial?</button>
+            <button class="suggestion">Explique computação quântica de forma simples</button>
+            <button class="suggestion">Ideias criativas para um projeto de portfólio</button>
+            <button class="suggestion">Resuma as vantagens do Rust vs Go</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <label class="toggle">
+            <input type="checkbox" id="onlineToggle" checked />
+            <span>Pesquisar online antes de responder</span>
+          </label>
+          <div class="input-row">
+            <textarea id="input" rows="1" placeholder="Envie uma mensagem..."></textarea>
+            <button class="send-btn" id="sendBtn" aria-label="Enviar">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+          <div class="hint">Enter para enviar · Shift+Enter para nova linha</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
